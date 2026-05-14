@@ -1,0 +1,23 @@
+{
+  "overview": "NAAZ HAIR PROFESSIONAL SALOON — a luxury Indian-style hair salon website with service showcase, appointment booking via WhatsApp, and full contact information.",
+  "features": [
+    "Fixed navigation with mobile hamburger menu",
+    "Hero section with full-viewport background image and fade-in animation",
+    "6 service cards with glassmorphism design",
+    "Appointment booking form with WhatsApp integration",
+    "Success toast notification after booking",
+    "Contact section with address, phone, and email",
+    "Floating WhatsApp button",
+    "Fully responsive design"
+  ],
+  "category": "showcase",
+  "tags": [
+    "salon",
+    "hair",
+    "booking",
+    "whatsapp",
+    "landing-page",
+    "responsive"
+  ],
+  "last_updated": "2026-05-12T16:57:34.756Z"
+}

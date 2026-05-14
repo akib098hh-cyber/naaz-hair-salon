@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: Poppins;
+    --font-body: Poppins;
+    --font-mono: monospace;
+    --radius: 0.75rem;
+
+    /* Beige background: #f5eadc */
+    --background: 0.944 0.038 82;
+    /* Deep green foreground: #1b4332 */
+    --foreground: 0.28 0.078 158;
+    /* White-ish card */
+    --card: 0.985 0.012 82;
+    --card-foreground: 0.28 0.078 158;
+    --popover: 0.985 0.012 82;
+    --popover-foreground: 0.28 0.078 158;
+
+    /* Deep green primary: #1b4332 */
+    --primary: 0.28 0.078 158;
+    --primary-foreground: 0.97 0.018 82;
+
+    /* Tan secondary: #d8c3a5 */
+    --secondary: 0.84 0.046 76;
+    --secondary-foreground: 0.28 0.078 158;
+    --muted: 0.92 0.028 82;
+    --muted-foreground: 0.5 0.04 158;
+
+    /* Tan accent: #d8c3a5 */
+    --accent: 0.84 0.046 76;
+    --accent-foreground: 0.28 0.078 158;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.03 80;
+    --input: 0.88 0.03 80;
+    --ring: 0.28 0.078 158;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.985 0.012 82;
+    --sidebar-foreground: 0.28 0.078 158;
+    --sidebar-primary: 0.28 0.078 158;
+    --sidebar-primary-foreground: 0.97 0.018 82;
+    --sidebar-accent: 0.84 0.046 76;
+    --sidebar-accent-foreground: 0.28 0.078 158;
+    --sidebar-border: 0.88 0.03 80;
+    --sidebar-ring: 0.28 0.078 158;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero-fade-in {
+    animation: fadeIn 2s ease both;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* 3D booking card: rotating gradient border on hover */
+  .booking-3d-card {
+    box-shadow: 0 6px 0 #0d2d1f, 0 12px 0 rgba(13, 45, 31, 0.4), 0 20px 50px
+      rgba(0, 0, 0, 0.45), 0 40px 80px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  .booking-3d-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(1.5rem + 2px);
+    background: conic-gradient(
+      from 0deg,
+      #d8c3a5 0%,
+      rgba(255, 255, 255, 0.12) 30%,
+      #d8c3a5 60%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+  }
+  .booking-3d-card:hover::before {
+    opacity: 1;
+    animation: border-spin 4s linear infinite;
+  }
+  .booking-3d-card:hover {
+    box-shadow: 0 6px 0 #0d2d1f, 0 12px 0 rgba(13, 45, 31, 0.4), 0 25px 60px
+      rgba(0, 0, 0, 0.55), 0 50px 100px rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes border-spin {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.haircut-card-wrapper {
+  opacity: 0;
+  transform: perspective(900px) rotateY(60deg) rotateX(-8deg) translateZ(-40px);
+  transition: opacity 0.65s cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 0s),
+    transform 0.65s cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 0s);
+}
+
+.haircut-card-wrapper.haircut-card--visible {
+  opacity: 1;
+  transform: perspective(900px) rotateY(0deg) rotateX(0deg) translateZ(0);
+}
+
+[data-ocid="haircuts.scroll_row"]::-webkit-scrollbar {
+  display: none;
+}
